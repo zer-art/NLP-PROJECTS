@@ -4,7 +4,7 @@ from collections import Counter
 import re
 
 word = []
-with open("S:/Github/NLP_PROJECTS/WORD_SUGGESTION/autocorrect book.txt", 'r',encoding="utf-8" ) as f:
+with open("/Users/pawan/Developer/NLP-PROJECTS/WORD_SUGGESTION/autocorrect book.txt", 'r',encoding="utf-8" ) as f:
      data = f.read()
      data = data.lower()
      data = re.sub(r'[^a-zA-Z0-9\s]', '', data)  # Remove punctuation

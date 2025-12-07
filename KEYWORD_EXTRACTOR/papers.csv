@@ -1,0 +1,6 @@
+id,year,title,event_type,pdf_name,abstract,paper_text
+1,2020,"Deep Learning for NLP",,"dl_nlp.pdf","Abstract about deep learning","Deep learning has revolutionized natural language processing. Models like BERT and GPT are state of the art."
+2,2021,"Machine Learning in Healthcare",,"ml_health.pdf","Abstract about healthcare","Machine learning applications in healthcare are growing. Predictive models help in diagnosis."
+3,2019,"Computer Vision Advances",,"cv_advances.pdf","Abstract about CV","Computer vision usage in autonomous driving is critical. Convolutional neural networks are the backbone."
+4,2022,"Reinforcement Learning",,"rl_intro.pdf","Abstract about RL","Reinforcement learning agents learn by interacting with the environment. Rewards guide the learning process."
+5,2018,"Data Science Trends",,"ds_trends.pdf","Abstract about Data Science","Data science combines statistics and computer science. Big data analytics is a key component."
