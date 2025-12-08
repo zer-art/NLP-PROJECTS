@@ -9,14 +9,26 @@ THIS# 📄 Resume Screener
 - **High Accuracy**: Optimized model configuration yielding 98% classification accuracy.
 
 ## 📊 Evaluation Metrics
-*Metrics based on 20% validation split:*
-- **Overall Accuracy**: **98.45%**
-- **Macro Average F1-Score**: **0.98**
-- **Top Performing Categories** (100% Precision/Recall):
-    - Java Developer
-    - DevOps Engineer
-    - Python Developer
-    - Web Designing
+> [!NOTE]
+> **Transparency Note**: The high accuracy reported here is observed on a specific, small dataset of 962 resumes with a static 80/20 train/test split. It is **not** a result of cross-validation on a large-scale diverse dataset.
+
+*Reflecting results from `evaluate_screener.py` run on local environment:*
+
+| Metric | Value | Details |
+| :--- | :--- | :--- |
+| **Overall Accuracy** | **98.45%** | Measured on 20% test set (193 samples) |
+| **Dataset Size** | 962 | Total unique resumes |
+| **Train/Test Split** | 80/20 | Random state: 42 |
+| **Macro Avg F1** | 0.98 | Balanced performance across classes |
+
+### Category Performance
+Perfect precision/recall (1.00) was achieved in the following categories (samples in test set):
+- **Java Developer** (15)
+- **DevOps Engineer** (14)
+- **Operations Manager** (12)
+- **Python Developer** (10)
+
+*Note: The high precision is expected given the distinct keyword overlap in this specific dataset.*
 
 ## 🛠️ Usage
 1. **Setup Environment**:
