@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Screener</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <span class="eyebrow">NLP · TF-IDF + KNN</span>
+        <h1>Resume Screener</h1>
+        <p class="subtitle">
+          Upload a PDF/TXT resume or paste the text directly to classify it into
+          one of 25 job categories.
+        </p>
+      </header>
+
+      <section class="card">
+        <div class="tabs" role="tablist" aria-label="Input method">
+          <button type="button" class="tab active" data-mode="file">Upload file</button>
+          <button type="button" class="tab" data-mode="text">Paste text</button>
+        </div>
+
+        <form id="screener-form">
+          <div id="file-panel">
+            <label class="dropzone" id="dropzone" for="resume-file">
+              <input id="resume-file" name="file" type="file" accept=".pdf,.txt" />
+              <strong id="dropzone-title">Drop a PDF or TXT file here</strong>
+              <span id="dropzone-meta">or click to browse · max 5 MB</span>
+            </label>
+          </div>
+
+          <div id="text-panel" hidden>
+            <label class="field-label" for="resume-text">Resume text</label>
+            <textarea
+              id="resume-text"
+              name="text"
+              rows="8"
+              placeholder="Paste resume summary, skills, and experience..."
+            ></textarea>
+          </div>
+
+          <p class="error" id="error-message" hidden></p>
+
+          <button type="submit" class="submit-btn" id="submit-btn">
+            Classify resume
+          </button>
+        </form>
+
+        <div class="result" id="result-box" hidden>
+          <span class="result-label">Predicted Category</span>
+          <h2 id="result-category"></h2>
+          <p class="result-meta" id="result-meta"></p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Pure HTML, CSS, JavaScript + FastAPI</span>
+        <span>Static 80/20 test accuracy: 98.45% (962 resumes)</span>
+      </footer>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
