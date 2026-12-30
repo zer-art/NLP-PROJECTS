@@ -1,69 +1,67 @@
-THIS# 📄 Resume Screener
+# Resume Screener
 
-## 🚀 Overview
-**Resume Screener** is an intelligent NLP application designed to automate the categorization of resumes into job domains. By leveraging **TF-IDF vectorization** and a **K-Nearest Neighbors (KNN)** classifier wrapped in a **OneVsRest** strategy, it accurately predicts candidate suitability for various roles.
+A lightweight NLP application that classifies resumes into 25+ job categories using **TF-IDF vectorization** and a **OneVsRest K-Nearest Neighbors (KNN)** classifier, served through a minimal **FastAPI + vanilla HTML/CSS/JS** web app (no Django or frontend frameworks).
 
-## ✨ Features
-- **Multi-Class Classification**: Categorizes resumes into 25+ distinct job roles (e.g., Data Science, Java Developer, DevOps).
-- **Text Preprocessing**: specialized cleaning pipeline for resume text (URL removal, special character handling).
-- **High Accuracy**: Optimized model configuration yielding 98% classification accuracy.
+## How It Works
 
-## 📊 Evaluation Metrics
-> [!NOTE]
-> **Transparency Note**: The high accuracy reported here is observed on a specific, small dataset of 962 resumes with a static 80/20 train/test split. It is **not** a result of cross-validation on a large-scale diverse dataset.
+1. **Text Extraction (`screener.py`):** Extracts text from uploaded `.pdf` or `.txt` files (or accepts pasted text directly).
+2. **Preprocessing:** Removes URLs and punctuation, converts text to lowercase, and filters out English stopwords via NLTK.
+3. **Vectorization:** Transforms cleaned text using the saved `tfidf_vectorizer.pkl`.
+4. **Classification:** Predicts the category ID with `resume_model.pkl` (`OneVsRestClassifier(KNeighborsClassifier())`) and maps it back to the role name with `encoder.pkl`.
+5. **Web UI (`static/`):** Plain HTML, CSS, and JavaScript using `fetch()` against `POST /api/predict`.
 
-*Reflecting results from `evaluate_screener.py` run on local environment:*
+## Project Structure
 
-| Metric | Value | Details |
-| :--- | :--- | :--- |
-| **Overall Accuracy** | **98.45%** | Measured on 20% test set (193 samples) |
-| **Dataset Size** | 962 | Total unique resumes |
-| **Train/Test Split** | 80/20 | Random state: 42 |
-| **Macro Avg F1** | 0.98 | Balanced performance across classes |
+```text
+RESUME_SCREENER/
+├── app.py                  # Minimal FastAPI server (API + static files)
+├── screener.py             # Text cleaning, extraction, and prediction helpers
+├── evaluate_screener.py    # Training & evaluation script
+├── SCREENER.ipynb          # Exploratory notebook
+├── UpdatedResumeDataSet.csv
+├── models/                 # Saved model, TF-IDF vectorizer, and label encoder
+│   ├── resume_model.pkl
+│   ├── tfidf_vectorizer.pkl
+│   └── encoder.pkl
+├── static/                 # Vanilla HTML/CSS/JS interface
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
+└── requirements.txt
+```
 
-### Category Performance
-Perfect precision/recall (1.00) was achieved in the following categories (samples in test set):
-- **Java Developer** (15)
-- **DevOps Engineer** (14)
-- **Operations Manager** (12)
-- **Python Developer** (10)
+## Quick Start
 
-*Note: The high precision is expected given the distinct keyword overlap in this specific dataset.*
-
-## 🛠️ Usage
-1. **Setup Environment**:
+1. **Install dependencies:**
    ```bash
-   conda activate academic
    pip install -r requirements.txt
    ```
-2. **Train & Evaluate**:
+
+2. **Run the web app:**
+   ```bash
+   uvicorn app:app --reload
+   ```
+   Open [http://localhost:8000](http://localhost:8000).
+
+3. **Re-run model evaluation (optional):**
    ```bash
    python evaluate_screener.py
    ```
-   *This script cleans data, trains the model, and outputs detailed classification metrics.*
 
-3. **Inference**:
-   See `SCREENER.ipynb` for model saving and loading examples.
-Y FIRST NLP PROJECT 
+## Evaluation Metrics
 
-**ABOUT MODEL** 
-This model is a simple mlp model which categories the resume on the basis of the data available in the resume 
+> [!NOTE]
+> Metrics are measured on a small static 80/20 split of 962 resumes (`random_state=42`). This is not cross-validated on a large external benchmark.
 
-*ALGORITHUMS USED*
-1. data processing using numpy and pandas
-2. visualisation of data for better understanding using matplotlib
-3. stopwords removal 
-4. encoding labels using labelencoder
-5. vectorisation of text using tfidf
-6. OneVsRestClassifier is used to train multiple classes
-7. knn is used for model training
+| Metric | Value | Details |
+| :--- | :--- | :--- |
+| **Overall Accuracy** | **98.45%** | 20% test set (193 samples) |
+| **Dataset Size** | 962 | Total resumes in `UpdatedResumeDataSet.csv` |
+| **Train / Test Split** | 80 / 20 | `random_state=42` |
+| **Macro Avg F1** | 0.98 | Balanced across classes |
 
-**STEPS TO RUN THE CODE** 
-1. install all the required libraries using pip install -r requirements.txt
-2. open terminal "cd dev"
-3. run command "python manage.py runserver" to run django server 
-4. enjoy
+## Contact
 
-*contact me*
-linkedin : https://www.linkedin.com/in/pawan-parida-60134b276/ 
-mail : 13zero7two005@gamil.com
+- **Author:** Pawan Parida
+- **GitHub:** [@zer-art](https://github.com/zer-art)
+- **LinkedIn:** [pawan-parida-60134b276](https://www.linkedin.com/in/pawan-parida-60134b276/)
